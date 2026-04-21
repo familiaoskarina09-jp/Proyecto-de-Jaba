@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<body>
+    
+   
+<h1>Projecto con JavaScript </h1>
+<h2>Contador</h2>
+
+    <nav>
+                <ul>
+                    <li><a href="index.html">Projecto Número 1</a></li>
+                    <li><a href="Numero2.html">Projecto Número 2</a></li>
+                    <li><a href="Numero3.html">Projecto Número 3</a></li>
+                    <li><a href="Numero4.html">Projecto Número 4</a></li>
+                    <li><a href="Numero5.html">Projecto Número 5</a></li>
+                </ul>
+    </nav>
+
+
+
+<body bgcolor="#FFFFFF" text="#000000" id="cuerpo">
+<center>
+    <table border="10" cellpadding="30" bgcolor="#F0F0F0" width="350" style="margin-top: 50px;">
+        <tr>
+            <td align="center">
+                <font face="Verdana" size="5"><b></b>Por cada 1,000 toque ganas un dolar =) </font>
+                <hr size="3" noshade>
+                
+                <p id="count" style="font-size:80px; margin: 20px;">0</p>
+                
+                <hr size="3" noshade>
+                <br>
+                
+                <table border="0">
+                    <tr>
+                        <td><button onclick="increaseCount()">[ + ] SUBIR</button></td>
+                        <td><button onclick="decreaseCount()">[ - ] BAJAR</button></td>
+                    </tr>
+                </table>
+                
+                <br>
+                <button onclick="resetCount()">Reiniciar contador</button>
+                <br><br>
+                <button onclick="saveCount()">Guardar</button>
+                <button onclick="loadCount()">Cargar</button>
+            </td>
+        </tr>
+    </table>
+    
+    <br>
+    <marquee width="300" scrollamount="5"><b>Precionar (preferiblemente el +)</b></marquee>
+</center>
+
+<script>
+// Declare the counter
+let count = 0;
+
+// Function to display the counter
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+}
+
+// Function to increase the counter
+function increaseCount() {
+  count++;
+  updateCount();
+}
+
+// Function to decrease the counter
+function decreaseCount() {
+  count--;
+  updateCount();
+}
+
+// Function to reset the counter
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+
+// Function to save the counter
+function saveCount() {
+  localStorage.setItem("count", count);
+}
+
+// Function to load the counter
+function loadCount() {
+  let saved = localStorage.getItem("count");
+  if (saved !== null) {
+    count = Number(saved);
+  }
+  updateCount();
+}
+</script>
+
+</body>
+</html>
